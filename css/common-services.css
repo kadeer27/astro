@@ -1,0 +1,196 @@
+/* MAIN */
+.akpro {
+    padding: 100px 40px;
+    background: #f7f7f7;
+    font-family: 'Poppins', sans-serif;
+}
+
+.akpro-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ================= ABOUT ================= */
+.akpro-about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 90px;
+}
+
+.akpro-img img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.akpro-content h1 {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.akpro-line {
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #ff5a00;
+    margin: 12px 0 20px;
+}
+
+.akpro-content p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.akpro-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(90deg,#ff5a00,#ff7b00);
+    color: #fff;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.akpro-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,90,0,0.4);
+}
+
+/* ================= SERVICES ================= */
+.akpro-services h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 28px;
+}
+
+.akpro-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.akpro-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    text-decoration: none;
+    color: #222;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.akpro-card:hover {
+    transform: translateY(-5px);
+}
+
+.akpro-card.active {
+    background: linear-gradient(135deg,#ff5a00,#ff7b00);
+    color: #fff;
+}
+
+.akpro-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.akpro-card p {
+    font-size: 14px;
+}
+
+/* ================= CTA ================= */
+.akpro-cta {
+    margin-top: 80px;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg,#1e1e35,#2c2c54);
+    color: #fff;
+    border-radius: 20px;
+}
+
+.akpro-cta h3 {
+    font-size: 26px;
+}
+
+.akpro-cta p {
+    margin: 10px 0 20px;
+    color: #ddd;
+}
+
+.akpro-cta a {
+    padding: 12px 30px;
+    background: #ff5a00;
+    color: #fff;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .akpro-about {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .akpro-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .akpro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .akpro-content h1 {
+        font-size: 24px;
+    }
+}
+
+.akpro-extra {
+    margin-bottom: 60px;
+}
+
+.akpro-extra h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.akpro-extra p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+/* FAQ */
+.akpro-faq {
+    margin-top: 70px;
+}
+
+.akpro-faq h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.akpro-faq-item {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.akpro-faq-item h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.akpro-faq-item p {
+    font-size: 14px;
+    color: #555;
+}

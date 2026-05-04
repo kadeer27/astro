@@ -1,0 +1,502 @@
+/* ================= ROOT ================= */
+.ak-header-scope {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ================= HEADER ================= */
+.ak-header-scope .ak-header {
+    background: transparent;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 999;          /* sits above hero z-index:0 */
+    transition: background 0.4s ease;
+    overflow: visible;
+}
+
+/* ================= TOP BAR ================= */
+.ak-header-scope .ak-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ================= PILL BUTTONS ================= */
+.ak-header-scope .ak-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    padding: 9px 22px;
+    border-radius: 50px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #ffffff;
+    background: transparent;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.2px;
+}
+
+.ak-header-scope .ak-pill:hover {
+    border-color: rgba(255, 160, 0, 0.7);
+    box-shadow: 0 0 12px rgba(255, 160, 0, 0.2);
+}
+
+/* Orange circle icon inside pill */
+.ak-header-scope .ak-pill .ak-pill-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e87722;
+    color: #fff;
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.ak-header-scope .ak-pill .ak-pill-text {
+    color: #ffffff;
+    font-weight: 400;
+    font-size: 13.5px;
+}
+
+.ak-header-scope .ak-pill a {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.ak-header-scope .ak-pill a:hover {
+    color: #ffd966;
+}
+
+/* ================= LOGO ================= */
+.ak-header-scope .ak-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 50%;
+    margin-top: -10px;
+    z-index: 10;
+}
+
+.ak-header-scope .ak-logo img {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: contain;
+    display: block;
+    transition: 0.4s ease;
+    animation: logoFloat 5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-5px); }
+}
+
+/* ================= GOLD DIVIDER LINE ================= */
+.ak-header-scope .ak-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        #c8960c 15%,
+        #f5c518 45%,
+        #f5c518 55%,
+        #c8960c 85%,
+        transparent 100%
+    );
+    position: relative;
+    z-index: 1;
+}
+
+/* ================= NAV ================= */
+.ak-header-scope .ak-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 40px 12px 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.ak-header-scope .ak-menu {
+    display: flex;
+    gap: 38px;
+    align-items: center;
+}
+
+/* NAV LINKS */
+.ak-header-scope .ak-menu a {
+    color: #d8d8d8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    position: relative;
+    transition: all 0.3s ease;
+    letter-spacing: 0.2px;
+}
+
+.ak-header-scope .ak-menu a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 1.5px;
+    background: #e87722;
+    left: 0;
+    bottom: -4px;
+    transition: 0.3s;
+}
+
+.ak-header-scope .ak-menu a:hover::after { width: 100%; }
+.ak-header-scope .ak-menu a:hover { color: #ffffff; }
+
+/* ================= ORANGE ICON BUTTON ================= */
+.ak-header-scope .ak-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e87722;
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s ease;
+    flex-shrink: 0;
+}
+
+.ak-header-scope .ak-icon-btn:hover {
+    background: #ff9f3c;
+    transform: scale(1.1);
+    box-shadow: 0 0 12px rgba(232, 119, 34, 0.6);
+}
+
+/* ================= HAMBURGER ================= */
+.ak-header-scope .ak-hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.ak-header-scope .ak-hamburger span {
+    display: block;
+    width: 26px;
+    height: 2.5px;
+    background: #e87722;
+    margin: 5px 0;
+    border-radius: 3px;
+    transition: all 0.4s ease;
+}
+
+/* ================= CALL ICON (MOBILE ONLY) ================= */
+.ak-header-scope .ak-call-icon {
+    display: none;
+}
+
+/* ================= MOBILE MENU ================= */
+.ak-header-scope .ak-mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    height: 100%;
+    background: rgba(10, 14, 35, 0.97);
+    backdrop-filter: blur(15px);
+    transition: 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    z-index: 9999;
+}
+
+.ak-header-scope .ak-mobile-menu a {
+    color: #e87722;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s;
+}
+
+.ak-header-scope .ak-mobile-menu.active a {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ak-header-scope .ak-mobile-menu.active { right: 0; }
+
+/* ================= OVERLAY ================= */
+.ak-header-scope .ak-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 9998;
+}
+
+.ak-header-scope .ak-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    .ak-header-scope .ak-left-pill,
+    .ak-header-scope .ak-right-pill,
+    .ak-header-scope .ak-nav,
+    .ak-header-scope .ak-divider {
+        display: none;
+    }
+
+    .ak-header-scope .ak-top {
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .ak-header-scope .ak-hamburger {
+        display: block;
+        flex: 1;
+    }
+
+    .ak-header-scope .ak-hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+        background: #e87722;
+    }
+
+    .ak-header-scope .ak-hamburger.active span:nth-child(2) { opacity: 0; }
+
+    .ak-header-scope .ak-hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+        background: #e87722;
+    }
+
+    .ak-header-scope .ak-logo {
+        position: static;
+        transform: none;
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        margin-top: 0;
+    }
+
+    .ak-header-scope .ak-logo img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .ak-header-scope .ak-call-icon {
+        display: flex;
+        flex: 1;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 8px 16px;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #e87722, #ff9f3c);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(232, 119, 34, 0.45);
+        transition: all 0.3s ease;
+    }
+
+    .ak-header-scope .ak-call-icon:hover { transform: scale(1.05); }
+}
+
+/* ================= SCROLL SHRINK ================= */
+.ak-header-scope .ak-header.shrink {
+    background: rgba(8, 12, 30, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.ak-header-scope .ak-header.shrink .ak-nav {
+    padding: 10px 40px;
+}
+
+.ak-header-scope .ak-header.shrink .ak-logo img {
+    width: 85px;
+    height: 85px;
+}
+
+/* ================= PAGE-SPECIFIC BACKGROUND ================= */
+
+/*
+ * Homepage (index.php):
+ *   - Header starts fully transparent (no background)
+ *   - On scroll > 50px → shrink class applies the dark blur background
+ *
+ * Inner pages (about-us.php, services.php, etc.):
+ *   - Header starts with a solid dark background immediately (no transparency)
+ *   - Scroll shrink still works for shadow/backdrop reinforcement
+ */
+
+/* When body has data-page="inner", header is always solid — no transparency */
+.ak-header-scope.ak-inner-page .ak-header {
+    background: rgba(8, 12, 30, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* On inner pages, shrink just reinforces (no visual jump) */
+.ak-header-scope.ak-inner-page .ak-header.shrink {
+    background: rgba(8, 12, 30, 0.99);
+}
+
+/* ============================================================
+   🔥 LOGO SIDE IMAGES (VINAYAKA & KALIMATA)
+============================================================ */
+
+/* ============================================================
+   🔥 LOGO TRIO PERFECT ALIGNMENT (FINAL FIX)
+============================================================ */
+
+/* ============================================================
+   🔥 LOGO TRIO (VINAYAKA | LOGO | KALIMATA)
+============================================================ */
+
+/* LOGO CONTAINER */
+.ak-header-scope .ak-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* ALL IMAGES SAME STYLE */
+.ak-header-scope .ak-logo img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+/* MAIN LOGO */
+.ak-header-scope .ak-main-logo {
+    z-index: 3;
+    box-shadow: 0 0 25px rgba(255, 165, 0, 0.5);
+}
+
+/* SIDE IMAGES */
+.ak-header-scope .ak-side-img {
+    z-index: 2;
+    opacity: 0.95;
+    transition: transform 0.4s ease;
+}
+
+/* HOVER EFFECT */
+.ak-header-scope .ak-logo:hover .ak-side-img {
+    transform: scale(1.05);
+}
+
+/* OPTIONAL GLOW */
+.ak-header-scope .ak-logo img {
+    box-shadow: 0 0 12px rgba(255, 165, 0, 0.4);
+}
+
+
+/* ============================================================
+   🔥 RIGHT SIDE (RELIGION IMAGE + CONTACT)
+============================================================ */
+
+.ak-header-scope .ak-right-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* IMAGE STYLE */
+.ak-header-scope .ak-religion-img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    opacity: 0.9;
+    transition: transform 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.ak-header-scope .ak-religion-img:hover {
+    transform: scale(1.05);
+}
+
+
+/* ============================================================
+   🔥 RESPONSIVE (MOBILE)
+============================================================ */
+
+@media (max-width: 768px) {
+
+    /* Hide side deity images */
+    .ak-header-scope .ak-side-img {
+        display: none;
+    }
+
+    /* Resize main logo */
+    .ak-header-scope .ak-logo img {
+        width: 65px;
+        height: 65px;
+    }
+
+    /* 🔥 IMPORTANT: Hide FULL right section */
+    .ak-header-scope .ak-right-group {
+        display: none !important;
+    }
+}
+
+/* ============================================================
+   🔥 HIDE IMAGES ON MOBILE (SHOW ONLY ON LARGE SCREENS)
+============================================================ */
+
+/* By default → show everything (desktop) */
+.ak-header-scope .ak-side-img,
+.ak-header-scope .ak-religion-img,
+.ak-header-scope .ak-right-group {
+    display: flex;
+}
+
+/* 🔥 MOBILE FIX */
+@media (max-width: 768px) {
+
+    /* Hide Vinayaka & Kali */
+    .ak-header-scope .ak-side-img {
+        display: none !important;
+    }
+
+    /* Hide religion strip */
+    .ak-header-scope .ak-religion-img {
+        display: none !important;
+    }
+
+    /* Hide entire right section */
+    .ak-header-scope .ak-right-group {
+        display: none !important;
+    }
+
+}

@@ -1,0 +1,328 @@
+/* ============================================================
+   AK HERO SLIDER — hero-slider.css
+   ALL rules scoped under .ak-hero-section
+   Zero bleed to other sections.
+   Lighthouse 95+ — no layout shift, GPU-only animations,
+   prefers-reduced-motion respected.
+============================================================ */
+
+/* ─── RESET SCOPE ─────────────────────────────────────────── */
+.ak-hero-section *,
+.ak-hero-section *::before,
+.ak-hero-section *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ─── SECTION ─────────────────────────────────────────────── */
+.ak-hero-section {
+    position: relative;
+    width: 100%;
+    /* No font-family — inherits from page, no override */
+    /* No background — slider images fill it */
+    overflow: hidden;          /* contain the slider */
+    /* Reserve LCP height to prevent layout shift */
+    min-height: 560px;
+}
+
+/* ─── SLIDER WRAPPER ──────────────────────────────────────── */
+.ak-hero-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    overflow: hidden;
+}
+
+/* ─── SLIDE ───────────────────────────────────────────────── */
+.ak-hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    /* GPU-only: opacity + transform — no layout paint */
+    transition: opacity 0.9s ease;
+    will-change: opacity;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ak-hero-slide.ak-hero-active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+/* ─── SLIDE LINK ──────────────────────────────────────────── */
+.ak-hero-slide-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline-offset: -3px;
+}
+
+/* ─── IMAGES ──────────────────────────────────────────────── */
+.ak-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    /* Ken Burns: scale during active state */
+    transform: scale(1);
+    transition: transform 6s ease;
+    will-change: transform;
+    transform-origin: center center;
+}
+
+/* Ken Burns zoom — only on active slide */
+.ak-hero-slide.ak-hero-active .ak-hero-img {
+    transform: scale(1.07);
+}
+
+/* Desktop/mobile toggle */
+.ak-hero-desktop { display: block; }
+.ak-hero-mobile  { display: none;  }
+
+@media (max-width: 768px) {
+    .ak-hero-desktop { display: none;  }
+    .ak-hero-mobile  { display: block; }
+}
+
+/* ─── ARROWS ──────────────────────────────────────────────── */
+.ak-hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    transition: background 0.25s ease, transform 0.25s ease;
+    /* GPU only */
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ak-hero-prev { left: 20px;  }
+.ak-hero-next { right: 20px; }
+
+.ak-hero-arrow:hover {
+    background: rgba(232,93,4,0.75);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.ak-hero-arrow:focus-visible {
+    outline: 2px solid #f48c06;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .ak-hero-arrow { width: 38px; height: 38px; }
+    .ak-hero-prev  { left: 10px; }
+    .ak-hero-next  { right: 10px; }
+}
+
+/* ─── DOTS ────────────────────────────────────────────────── */
+.ak-hero-dots {
+    position: absolute;
+    bottom: 80px;   /* above CTA bar */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.ak-hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.50);
+    transition: width 0.35s ease, background 0.35s ease;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    will-change: width;
+}
+
+.ak-hero-dot.ak-hero-dot-active {
+    width: 28px;
+    border-radius: 4px;
+    background: #f48c06;
+}
+
+.ak-hero-dot:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ─── PROGRESS BAR ────────────────────────────────────────── */
+.ak-hero-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,0.15);
+    z-index: 10;
+}
+
+.ak-hero-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #e85d04, #f48c06);
+    /* JS drives width via style, transition set in JS for reset */
+    transform-origin: left;
+    will-change: width;
+}
+
+/* ─── CTA BAR ─────────────────────────────────────────────── */
+.ak-hero-cta-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 15;
+    background: linear-gradient(
+        90deg,
+        rgba(20, 10, 5, 0.82) 0%,
+        rgba(40, 15, 5, 0.88) 50%,
+        rgba(20, 10, 5, 0.82) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(248,150,62,0.25);
+}
+
+.ak-hero-cta-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ak-hero-cta-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ak-hero-cta-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f48c06;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.ak-hero-cta-sub {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.82);
+    font-weight: 400;
+}
+
+/* ── Phone CTA button ── */
+.ak-hero-cta-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 28px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    /* GPU-safe transition */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
+    box-shadow: 0 6px 24px rgba(234,88,12,0.45);
+    flex-shrink: 0;
+}
+
+.ak-hero-cta-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 32px rgba(234,88,12,0.55);
+}
+
+.ak-hero-cta-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* ── Pulse ring animation on phone button ── */
+.ak-hero-cta-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50px;
+    border: 2px solid rgba(249,115,22,0.7);
+    animation: ak-hero-pulse 2.2s ease-out infinite;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes ak-hero-pulse {
+    0%   { transform: scale(1);    opacity: 0.9; }
+    70%  { transform: scale(1.12); opacity: 0;   }
+    100% { transform: scale(1.12); opacity: 0;   }
+}
+
+/* ─── REDUCED MOTION ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .ak-hero-img,
+    .ak-hero-slide,
+    .ak-hero-arrow,
+    .ak-hero-dot,
+    .ak-hero-cta-btn { transition: none !important; animation: none !important; }
+    .ak-hero-cta-pulse { display: none; }
+}
+
+/* ─── MOBILE CTA BAR ─────────────────────────────────────── */
+@media (max-width: 768px) {
+    .ak-hero-section  { min-height: 420px; }
+    .ak-hero-slider   { min-height: 420px; }
+
+    .ak-hero-cta-inner {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .ak-hero-cta-btn {
+        justify-content: center;
+        font-size: 15px;
+        padding: 12px 20px;
+    }
+
+    .ak-hero-dots { bottom: 130px; }
+}
+
+@media (max-width: 480px) {
+    .ak-hero-cta-label { font-size: 11px; }
+    .ak-hero-cta-sub   { font-size: 13px; }
+    .ak-hero-cta-btn   { font-size: 14px; padding: 11px 16px; }
+    .ak-hero-dots      { bottom: 150px; }
+}
